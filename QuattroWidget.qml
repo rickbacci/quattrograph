@@ -17,7 +17,8 @@ BarWidget {
     iconComponent: Component {
       Canvas {
         id: mark
-        anchors.fill: parent
+        // No anchors.fill. The loader starts at 0x0, so fill keeps this canvas
+        // there and onPaint returns. After load it is sized to Style.bar.iconCanvas.
         antialiasing: true
 
         property color ink: button.foreground
