@@ -40,7 +40,7 @@ Item {
   readonly property color background: Commons.Color.menu.background
   readonly property color border: Commons.Color.menu.border
   readonly property color scrim: Commons.Color.menu.scrim
-  readonly property string fontFamily: Style.font.family
+  readonly property string fontFamily: Commons.Style.font.family
   readonly property real penCeiling: Curve.penMax(root.rollingR)
   readonly property var liveCurve: {
     return {
@@ -66,9 +66,9 @@ Item {
     text: "Wandering"
     selected: true
     bordered: true
-    fontSize: Style.font.body
-    horizontalPadding: Style.space(14)
-    verticalPadding: Style.space(8)
+    fontSize: Commons.Style.font.body
+    horizontalPadding: Commons.Style.space(14)
+    verticalPadding: Commons.Style.space(8)
     foreground: root.foreground
   }
 
@@ -427,12 +427,12 @@ Item {
       Rectangle {
         id: card
         anchors.centerIn: parent
-        width: Math.min(Style.space(1100), keyCatcher.width - Style.space(32))
-        height: Math.min(Style.space(740), keyCatcher.height - Style.space(32))
+        width: Math.min(Commons.Style.space(1100), keyCatcher.width - Commons.Style.space(32))
+        height: Math.min(Commons.Style.space(740), keyCatcher.height - Commons.Style.space(32))
         color: root.background
-        radius: Style.cornerRadius
+        radius: Commons.Style.cornerRadius
         border.color: root.border
-        border.width: Math.max(1, Style.space(1))
+        border.width: Math.max(1, Commons.Style.space(1))
         clip: true
 
         MouseArea {
@@ -514,13 +514,13 @@ Item {
           z: 40
           anchors.right: parent.right
           anchors.bottom: toolRest.top
-          anchors.margins: Style.space(12)
-          width: savedCol.implicitWidth + Style.space(28)
-          height: savedCol.implicitHeight + Style.space(28)
+          anchors.margins: Commons.Style.space(12)
+          width: savedCol.implicitWidth + Commons.Style.space(28)
+          height: savedCol.implicitHeight + Commons.Style.space(28)
           color: root.background
-          radius: Style.cornerRadius
+          radius: Commons.Style.cornerRadius
           border.color: root.border
-          border.width: Math.max(1, Style.space(1))
+          border.width: Math.max(1, Commons.Style.space(1))
 
           MouseArea {
             anchors.fill: parent
@@ -531,8 +531,8 @@ Item {
             id: savedCol
             anchors.left: parent.left
             anchors.top: parent.top
-            anchors.margins: Style.space(14)
-            spacing: Style.space(10)
+            anchors.margins: Commons.Style.space(14)
+            spacing: Commons.Style.space(10)
 
             SectionLabel { text: "Saved" }
 
@@ -542,35 +542,35 @@ Item {
               color: root.foreground
               opacity: 0.55
               font.family: root.fontFamily
-              font.pixelSize: Style.font.bodySmall
+              font.pixelSize: Commons.Style.font.bodySmall
             }
 
             GridLayout {
               columns: 3
-              columnSpacing: Style.space(6)
-              rowSpacing: Style.space(6)
+              columnSpacing: Commons.Style.space(6)
+              rowSpacing: Commons.Style.space(6)
               visible: root.favorites.length > 0
               Repeater {
                 model: root.favorites
                 Row {
                   required property var modelData
-                  spacing: Style.space(4)
+                  spacing: Commons.Style.space(4)
                   Button {
                     text: modelData.name
                     selected: Curve.looksClose(modelData.look, root.liveCurve)
                     bordered: true
-                    fontSize: Style.font.caption
-                    horizontalPadding: Style.space(8)
-                    verticalPadding: Style.space(4)
+                    fontSize: Commons.Style.font.caption
+                    horizontalPadding: Commons.Style.space(8)
+                    verticalPadding: Commons.Style.space(4)
                     foreground: root.foreground
                     onClicked: root.applyLook(modelData.look, false)
                   }
                   Button {
                     text: "×"
                     bordered: true
-                    fontSize: Style.font.caption
-                    horizontalPadding: Style.space(8)
-                    verticalPadding: Style.space(4)
+                    fontSize: Commons.Style.font.caption
+                    horizontalPadding: Commons.Style.space(8)
+                    verticalPadding: Commons.Style.space(4)
                     onClicked: root.deleteFavorite(modelData.id)
                   }
                 }
@@ -585,13 +585,13 @@ Item {
           z: 40
           anchors.right: parent.right
           anchors.bottom: toolRest.top
-          anchors.margins: Style.space(12)
-          width: inkChips.implicitWidth + Style.space(28)
-          height: inkCol.implicitHeight + Style.space(28)
+          anchors.margins: Commons.Style.space(12)
+          width: inkChips.implicitWidth + Commons.Style.space(28)
+          height: inkCol.implicitHeight + Commons.Style.space(28)
           color: root.background
-          radius: Style.cornerRadius
+          radius: Commons.Style.cornerRadius
           border.color: root.border
-          border.width: Math.max(1, Style.space(1))
+          border.width: Math.max(1, Commons.Style.space(1))
 
           MouseArea {
             anchors.fill: parent
@@ -602,9 +602,9 @@ Item {
             id: inkCol
             anchors.left: parent.left
             anchors.top: parent.top
-            anchors.margins: Style.space(14)
+            anchors.margins: Commons.Style.space(14)
             width: inkChips.implicitWidth
-            spacing: Style.space(10)
+            spacing: Commons.Style.space(10)
 
             SectionLabel { text: "Ink" }
 
@@ -621,14 +621,14 @@ Item {
 
             Row {
               id: inkChips
-              spacing: Style.space(6)
+              spacing: Commons.Style.space(6)
               Button {
                 text: "Theme"
                 selected: root.inkMode === "theme"
                 bordered: true
-                fontSize: Style.font.caption
-                horizontalPadding: Style.space(8)
-                verticalPadding: Style.space(4)
+                fontSize: Commons.Style.font.caption
+                horizontalPadding: Commons.Style.space(8)
+                verticalPadding: Commons.Style.space(4)
                 foreground: root.foreground
                 onClicked: root.inkMode = "theme"
               }
@@ -636,9 +636,9 @@ Item {
                 text: "Rainbow"
                 selected: root.inkMode === "path"
                 bordered: true
-                fontSize: Style.font.caption
-                horizontalPadding: Style.space(8)
-                verticalPadding: Style.space(4)
+                fontSize: Commons.Style.font.caption
+                horizontalPadding: Commons.Style.space(8)
+                verticalPadding: Commons.Style.space(4)
                 foreground: root.foreground
                 onClicked: root.inkMode = "path"
               }
@@ -652,7 +652,7 @@ Item {
           anchors.left: parent.left
           anchors.right: parent.right
           anchors.bottom: parent.bottom
-          height: barInner.implicitHeight + Style.space(20)
+          height: barInner.implicitHeight + Commons.Style.space(20)
           color: Commons.Color.menu.selectedBackground
 
           RowLayout {
@@ -660,27 +660,27 @@ Item {
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.verticalCenter: parent.verticalCenter
-            anchors.leftMargin: Style.space(14)
-            anchors.rightMargin: Style.space(14)
-            spacing: Style.space(12)
+            anchors.leftMargin: Commons.Style.space(14)
+            anchors.rightMargin: Commons.Style.space(14)
+            spacing: Commons.Style.space(12)
 
             RowLayout {
               id: restRow
               Layout.fillWidth: true
-              spacing: Style.space(10)
+              spacing: Commons.Style.space(10)
               opacity: root.wandering ? 0.58 : 1
               Behavior on opacity { NumberAnimation { duration: 220 } }
 
               Row {
-                spacing: Style.space(6)
+                spacing: Commons.Style.space(6)
                 Layout.alignment: Qt.AlignVCenter
                 Button {
                   text: "Inside"
                   selected: !root.epi
                   bordered: true
-                  fontSize: Style.font.body
-                  horizontalPadding: Style.space(12)
-                  verticalPadding: Style.space(8)
+                  fontSize: Commons.Style.font.body
+                  horizontalPadding: Commons.Style.space(12)
+                  verticalPadding: Commons.Style.space(8)
                   foreground: root.foreground
                   onClicked: { root.beginStroke(); root.epi = false; root.endStroke() }
                 }
@@ -688,9 +688,9 @@ Item {
                   text: "Outside"
                   selected: root.epi
                   bordered: true
-                  fontSize: Style.font.body
-                  horizontalPadding: Style.space(12)
-                  verticalPadding: Style.space(8)
+                  fontSize: Commons.Style.font.body
+                  horizontalPadding: Commons.Style.space(12)
+                  verticalPadding: Commons.Style.space(8)
                   foreground: root.foreground
                   onClicked: { root.beginStroke(); root.epi = true; root.endStroke() }
                 }
@@ -705,16 +705,16 @@ Item {
                 step: 0.01
                 valueText: Curve.speedLabel(root.drawSpeed)
                 Layout.fillWidth: false
-                Layout.preferredWidth: Style.space(140)
-                Layout.maximumWidth: Style.space(160)
-                Layout.minimumWidth: Style.space(88)
+                Layout.preferredWidth: Commons.Style.space(140)
+                Layout.maximumWidth: Commons.Style.space(160)
+                Layout.minimumWidth: Commons.Style.space(88)
                 onMoved: function(v) { root.drawSpeed = v }
               }
 
               Item {
                 Layout.fillWidth: true
-                Layout.minimumWidth: Style.space(8)
-                Layout.preferredWidth: Style.space(16)
+                Layout.minimumWidth: Commons.Style.space(8)
+                Layout.preferredWidth: Commons.Style.space(16)
               }
 
               CompactSlider {
@@ -746,17 +746,17 @@ Item {
 
               Item {
                 Layout.fillWidth: true
-                Layout.minimumWidth: Style.space(8)
-                Layout.preferredWidth: Style.space(16)
+                Layout.minimumWidth: Commons.Style.space(8)
+                Layout.preferredWidth: Commons.Style.space(16)
               }
 
               Button {
                 text: "Saved"
                 selected: root.openSheet === "saved"
                 bordered: true
-                fontSize: Style.font.body
-                horizontalPadding: Style.space(12)
-                verticalPadding: Style.space(8)
+                fontSize: Commons.Style.font.body
+                horizontalPadding: Commons.Style.space(12)
+                verticalPadding: Commons.Style.space(8)
                 foreground: root.foreground
                 onClicked: root.toggleSheet("saved")
               }
@@ -765,18 +765,18 @@ Item {
                 text: "Ink"
                 selected: root.openSheet === "ink"
                 bordered: true
-                fontSize: Style.font.body
-                horizontalPadding: Style.space(12)
-                verticalPadding: Style.space(8)
+                fontSize: Commons.Style.font.body
+                horizontalPadding: Commons.Style.space(12)
+                verticalPadding: Commons.Style.space(8)
                 foreground: root.foreground
                 onClicked: root.toggleSheet("ink")
               }
             }
 
             Item {
-              Layout.preferredWidth: Style.space(12)
-              Layout.minimumWidth: Style.space(12)
-              Layout.maximumWidth: Style.space(12)
+              Layout.preferredWidth: Commons.Style.space(12)
+              Layout.minimumWidth: Commons.Style.space(12)
+              Layout.maximumWidth: Commons.Style.space(12)
               Layout.fillWidth: false
             }
 
@@ -784,9 +784,9 @@ Item {
               text: root.wandering && !root.playSaved ? "Wandering" : "Wander"
               selected: root.wandering && !root.playSaved
               bordered: true
-              fontSize: Style.font.body
-              horizontalPadding: Style.space(14)
-              verticalPadding: Style.space(8)
+              fontSize: Commons.Style.font.body
+              horizontalPadding: Commons.Style.space(14)
+              verticalPadding: Commons.Style.space(8)
               foreground: root.foreground
               Layout.minimumWidth: wanderSizer.implicitWidth
               Layout.preferredWidth: wanderSizer.implicitWidth
@@ -799,17 +799,17 @@ Item {
               text: "Favorites"
               selected: root.wandering && root.playSaved
               bordered: true
-              fontSize: Style.font.body
-              horizontalPadding: Style.space(12)
-              verticalPadding: Style.space(8)
+              fontSize: Commons.Style.font.body
+              horizontalPadding: Commons.Style.space(12)
+              verticalPadding: Commons.Style.space(8)
               foreground: root.foreground
               onClicked: root.toggleFavorites()
             }
 
             Item {
-              Layout.preferredWidth: Style.space(12)
-              Layout.minimumWidth: Style.space(12)
-              Layout.maximumWidth: Style.space(12)
+              Layout.preferredWidth: Commons.Style.space(12)
+              Layout.minimumWidth: Commons.Style.space(12)
+              Layout.maximumWidth: Commons.Style.space(12)
               Layout.fillWidth: false
             }
 
@@ -817,9 +817,9 @@ Item {
               text: root.favorites.length >= 12 ? "Full" : "Save"
               enabled: root.favorites.length < 12
               bordered: true
-              fontSize: Style.font.body
-              horizontalPadding: Style.space(12)
-              verticalPadding: Style.space(8)
+              fontSize: Commons.Style.font.body
+              horizontalPadding: Commons.Style.space(12)
+              verticalPadding: Commons.Style.space(8)
               foreground: root.foreground
               onClicked: root.saveFavorite()
             }
@@ -833,7 +833,7 @@ Item {
     color: root.foreground
     opacity: 0.5
     font.family: root.fontFamily
-    font.pixelSize: Style.font.caption
+    font.pixelSize: Commons.Style.font.caption
     font.bold: true
     font.letterSpacing: 1.2
   }
@@ -844,7 +844,7 @@ Item {
     property string currentKey: ""
     signal picked(string key)
     Layout.fillWidth: true
-    spacing: Style.space(6)
+    spacing: Commons.Style.space(6)
 
     Repeater {
       model: chips.model
@@ -853,9 +853,9 @@ Item {
         text: modelData.label
         selected: chips.currentKey === modelData.key
         bordered: true
-        fontSize: Style.font.caption
-        horizontalPadding: Style.space(8)
-        verticalPadding: Style.space(4)
+        fontSize: Commons.Style.font.caption
+        horizontalPadding: Commons.Style.space(8)
+        verticalPadding: Commons.Style.space(4)
         foreground: root.foreground
         onClicked: chips.picked(modelData.key)
       }
@@ -874,11 +874,11 @@ Item {
     signal moved(real value)
     signal released(real value)
 
-    spacing: Style.space(2)
+    spacing: Commons.Style.space(2)
     Layout.fillWidth: true
-    Layout.minimumWidth: Style.space(64)
-    Layout.preferredWidth: Style.space(128)
-    Layout.maximumWidth: Style.space(168)
+    Layout.minimumWidth: Commons.Style.space(64)
+    Layout.preferredWidth: Commons.Style.space(128)
+    Layout.maximumWidth: Commons.Style.space(168)
 
     RowLayout {
       Layout.fillWidth: true
@@ -886,7 +886,7 @@ Item {
         text: row.label
         color: root.foreground
         font.family: root.fontFamily
-        font.pixelSize: Style.font.caption
+        font.pixelSize: Commons.Style.font.caption
         font.bold: true
       }
       Item { Layout.fillWidth: true }
@@ -895,7 +895,7 @@ Item {
         color: root.foreground
         opacity: 0.7
         font.family: root.fontFamily
-        font.pixelSize: Style.font.caption
+        font.pixelSize: Commons.Style.font.caption
       }
     }
 

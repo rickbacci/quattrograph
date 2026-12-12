@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "richardb-quattrograph",
   "name": "Quattrograph",
-  "version": "1.5.1",
+  "version": "1.5.2",
   "author": "richardb",
   "license": "MIT",
   "description": "A hypotrochoid that draws itself. Wander, save, theme ink.",

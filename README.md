@@ -1,6 +1,6 @@
 # Quattrograph
 
-A hypotrochoid that draws itself. Click the astroid on the bar.
+A hypotrochoid that draws itself. Click the astroid on the bar. Needs Omarchy 4.5 or later.
 
 ## Install
 
@@ -35,6 +35,8 @@ omarchy plugin remove richardb-quattrograph --yes
 ```
 
 ## Tests
+
+`tests/run.mjs` covers Quattrograph.js only, not the QML.
 
 ```sh
 node tests/run.mjs

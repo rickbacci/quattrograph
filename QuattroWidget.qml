@@ -6,20 +6,13 @@ BarWidget {
   id: root
   moduleName: "richardb-quattrograph"
 
-  // Cross-axis is the bar thickness. The mark keeps its slot along the bar
-  // and stays on fixedEdge: left, or the top edge of a left or right bar.
   implicitWidth: root.vertical ? root.barSize : button.implicitWidth
   implicitHeight: root.vertical ? button.implicitHeight : root.barSize
 
   BarIconButton {
     id: button
+    anchors.fill: parent
     bar: root.bar
-    width: implicitWidth
-    height: implicitHeight
-    x: root.vertical || root.fixedEdge === "center" ? (parent.width - width) / 2
-       : root.fixedEdge === "end" ? parent.width - width : 0
-    y: !root.vertical || root.fixedEdge === "center" ? (parent.height - height) / 2
-       : root.fixedEdge === "end" ? parent.height - height : 0
     tooltipText: "Quattrograph"
     iconComponent: Component {
       Canvas {
