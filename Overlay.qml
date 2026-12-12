@@ -3,7 +3,7 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
-import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Quattrograph.js" as Curve
 
@@ -36,10 +36,10 @@ Item {
   property var palette: []
   property real lastPenMs: 0
 
-  readonly property color foreground: Color.menu.text
-  readonly property color background: Color.menu.background
-  readonly property color border: Color.menu.border
-  readonly property color scrim: Color.menu.scrim
+  readonly property color foreground: Commons.Color.menu.text
+  readonly property color background: Commons.Color.menu.background
+  readonly property color border: Commons.Color.menu.border
+  readonly property color scrim: Commons.Color.menu.scrim
   readonly property string fontFamily: Style.font.family
   readonly property real penCeiling: Curve.penMax(root.rollingR)
   readonly property var liveCurve: {
@@ -53,7 +53,7 @@ Item {
   readonly property var fakeBar: QtObject {
     readonly property color foreground: root.foreground
     readonly property color background: root.background
-    readonly property color urgent: Color.urgent
+    readonly property color urgent: Commons.Color.urgent
     readonly property string fontFamily: root.fontFamily
     readonly property string position: "top"
     readonly property bool vertical: false
@@ -653,7 +653,7 @@ Item {
           anchors.right: parent.right
           anchors.bottom: parent.bottom
           height: barInner.implicitHeight + Style.space(20)
-          color: Color.menu.selectedBackground
+          color: Commons.Color.menu.selectedBackground
 
           RowLayout {
             id: barInner
