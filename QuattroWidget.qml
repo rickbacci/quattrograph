@@ -6,8 +6,8 @@ BarWidget {
   id: root
   moduleName: "richardb-quattrograph"
 
-  implicitWidth: button.implicitWidth
-  implicitHeight: button.implicitHeight
+  implicitWidth: root.vertical ? root.barSize : button.implicitWidth
+  implicitHeight: root.vertical ? button.implicitHeight : root.barSize
 
   BarIconButton {
     id: button
@@ -17,7 +17,8 @@ BarWidget {
     iconComponent: Component {
       Canvas {
         id: mark
-        anchors.fill: parent
+        // No anchors.fill. The loader starts at 0x0, so fill keeps this canvas
+        // there and onPaint returns. After load it is sized to Style.bar.iconCanvas.
         antialiasing: true
 
         property color ink: button.foreground
