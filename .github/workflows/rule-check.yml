@@ -10,12 +10,12 @@
 name: Rule check
 
 on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, edited]
   # Transition only: this pull request itself is still checked by the pull_request workflow on its
   # head, because pull_request_target runs the workflow from the base branch, which does not have it
-  # yet. Remove the pull_request trigger in a follow-up once this is on main.
+  # yet. Remove the pull_request trigger in a follow-up once this is on master.
   pull_request:
-    types: [opened, synchronize, reopened, edited]
-  pull_request_target:
     types: [opened, synchronize, reopened, edited]
   issue_comment:
     types: [created, edited]
@@ -28,7 +28,7 @@ permissions:
 jobs:
   rule-check:
     name: rule-check
-    if: github.event_name == 'pull_request' || github.event_name == 'pull_request_target' || github.event.issue.pull_request
+    if: github.event_name == 'pull_request_target' || github.event_name == 'pull_request' || github.event.issue.pull_request
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
@@ -39,4 +39,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.pull_request.number || github.event.issue.number }}
-        run: python3 .github/rule-check/rule_check.py pr --repo "$GITHUB_REPOSITORY" --pr "$PR_NUMBER"
+          # The head commit this run was started for. Empty on an issue_comment run, which then
+          # checks the pull request's head as read at its start. The checker reads files and commits
+          # at this commit and fails as not checked if the head moves. Marketplace review, Dec 15, 2026.
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: python3 .github/rule-check/rule_check.py pr --repo "$GITHUB_REPOSITORY" --pr "$PR_NUMBER" --head "$HEAD_SHA"
